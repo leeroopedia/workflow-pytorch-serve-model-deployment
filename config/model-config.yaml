@@ -1,0 +1,32 @@
+# TorchServe Model Configuration
+# See: https://pytorch.org/serve/configuration.html
+#
+# This file controls worker scaling, batching behavior, and handler parameters.
+# Bundle it into the .mar archive with --config-file, or place it alongside the
+# model artifacts for no-archive format.
+
+# Worker configuration
+minWorkers: 1
+maxWorkers: 1
+
+# Batching configuration
+batchSize: 1
+maxBatchDelay: 200          # ms to wait for a full batch
+
+# Timeouts
+responseTimeout: 120        # seconds per inference request
+startupTimeout: 300         # seconds for model initialization
+
+# Device assignment
+deviceType: cpu             # "cpu" or "gpu"
+
+# Handler-specific parameters (accessible via context.model_yaml_config["handler"])
+handler:
+  image_size: 224           # Input image size for image classification models
+
+# Optional: torch.compile (PyTorch 2.0+) for inference acceleration
+# pt2:
+#   compile:
+#     enable: true
+#     backend: inductor     # Options: inductor, cudagraphs, nvfuser, eager
+#     mode: reduce-overhead # Options: default, reduce-overhead, max-autotune

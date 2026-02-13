@@ -1,0 +1,13 @@
+# Model configuration for ResNet-50 image classifier
+# See config/model-config.yaml for all available options
+
+minWorkers: 1
+maxWorkers: 1
+batchSize: 4
+maxBatchDelay: 200
+responseTimeout: 120
+deviceType: cpu
+
+handler:
+  image_size: 224
+  top_k: 5
